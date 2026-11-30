@@ -13,6 +13,7 @@ index.html                  サイトの入口
 style.css                   デザイン
 app.js, content.js          閲覧・検索と記事データの処理
 article-view.js             記事の表示
+theme.js                    ライト／ダークモードの切り替え
 posts/                      公開記事
 images/                     公開記事で使う写真
 ```
@@ -30,3 +31,9 @@ images/                     公開記事で使う写真
 サンプル写真：[Zeynep Gül Ceylan / Pexels](https://www.pexels.com/photo/city-street-in-autumn-19351342/)（[Pexels License](https://www.pexels.com/license/)）。
 
 日本語フォントはGoogle Fontsから読み込み、接続できない場合は端末のフォントで表示します。
+
+## 閲覧
+
+種類・タグ・月・キーワードで記事を探せます。タグは複数選択でき、選んだタグをすべて含む記事に絞り込みます。
+
+右上の月／太陽アイコンでテーマを切り替えられます。初回は端末設定に合わせ、選択したテーマはブラウザに記憶します。

@@ -2,6 +2,29 @@ export const CATEGORIES = {
   diary: '日記', books: '読書日記', thoughts: 'つぶやき', tanka: '短歌',
 };
 
+export function categoryKey(value) {
+  const label = value.trim().normalize('NFC');
+  return Object.entries(CATEGORIES).find(([,name]) => name === label)?.[0] ?? label;
+}
+
+export function categoryLabel(value) {
+  return Object.hasOwn(CATEGORIES,value) ? CATEGORIES[value] : value;
+}
+
+export function availableCategories(posts) {
+  const keys = [...new Set(posts.map(post => categoryKey(post.category)))];
+  return [...Object.entries(CATEGORIES), ...keys.filter(key => !Object.hasOwn(CATEGORIES,key))
+    .sort((a,b) => a.localeCompare(b,'ja')).map(key => [key,key])];
+}
+
+export function filterPosts(posts,{category=null,tags=[],month='',query='',sort='newest'}={}) {
+  const keywords=query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  return posts.filter(post => (category === null || post.category === category)
+    && [...tags].every(tag => post.tags.includes(tag)) && (!month || post.date.startsWith(month))
+    && keywords.every(word => [post.title,post.body,...post.tags,categoryLabel(post.category)].join(' ').toLocaleLowerCase().includes(word)))
+    .sort((a,b) => (sort==='oldest'?1:-1)*a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
 export function isPhoto(photo) {
   if (!photo || typeof photo.src !== 'string'
     || (photo.slot !== undefined && (!Number.isInteger(photo.slot) || photo.slot < 1 || photo.slot > 6))
@@ -20,7 +43,8 @@ export function isPhoto(photo) {
 
 export function isPost(post) {
   return post && typeof post.id === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(post.id)
-    && Object.hasOwn(CATEGORIES, post.category)
+    && typeof post.category === 'string' && post.category.trim().length > 0 && post.category.length <= 40
+    && !/[\u0000-\u001f\u007f]/.test(post.category)
     && typeof post.title === 'string' && post.title.trim().length > 0 && post.title.length <= 100
     && typeof post.body === 'string' && post.body.trim().length > 0 && post.body.length <= 30000
     && typeof post.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(post.date)
@@ -37,7 +61,7 @@ export function validatePosts(posts) {
       || new Set(posts.map(post => post.id)).size !== posts.length) {
     throw new Error('記事データの形式が正しくありません。日付・本文・タグ・ID・写真を確認してください。');
   }
-  return posts.map(({id, category, title, body, date, tags, photos}) => ({id, category, title, body, date, tags: [...new Set(tags)], ...(photos ? {photos: photos.map(({src,alt,caption,slot}) => ({src,alt:alt || '',caption:caption ?? alt ?? '',...(slot !== undefined ? {slot} : {})}))} : {})}));
+  return posts.map(({id, category, title, body, date, tags, photos}) => ({id, category:categoryKey(category), title, body, date, tags: [...new Set(tags)], ...(photos ? {photos: photos.map(({src,alt,caption,slot}) => ({src,alt:alt || '',caption:caption ?? alt ?? '',...(slot !== undefined ? {slot} : {})}))} : {})}));
 }
 
 export const photoMarker = slot => `［写真${slot}］`;
