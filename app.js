@@ -129,12 +129,12 @@ document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('c
 
 async function load() {
   try {
-    const response = await fetch(new URL('./posts/index.json', import.meta.url));
+    const response = await fetch(new URL('./posts/index.json', import.meta.url), { cache: 'no-cache' });
     if (!response.ok) throw new Error('index');
     const paths = await response.json();
     if (!Array.isArray(paths) || paths.some(path => !/^[a-zA-Z0-9_-]+\.json$/.test(path))) throw new Error('index');
     posts = validatePosts(await Promise.all(paths.map(async path => {
-      const result = await fetch(new URL(`./posts/${path}`, import.meta.url));
+      const result = await fetch(new URL(`./posts/${path}`, import.meta.url), { cache: 'no-cache' });
       if (!result.ok) throw new Error(path);
       return result.json();
     })));
