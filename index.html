@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="U — 雑記おきば。日記、本、ことばと写真の記録。">
+  <title>U — 雑記おきば</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div><a class="brand" href="#" aria-label="U ホーム">U</a><p class="site-description">雑記おきば</p></div>
+    <button id="menu-button" class="menu-button" aria-label="メニューを開く" aria-haspopup="dialog" aria-controls="tools-dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <main id="main-content">
+    <h1 class="sr-only">日々の記録</h1>
+    <section class="journal-section" aria-labelledby="list-title">
+      <div id="list-context" class="list-context" hidden><h2 id="list-title">すべての記事</h2><span id="result-count"></span><button id="reset-view">解除</button></div>
+      <div id="post-list" class="post-list" aria-live="polite"><p class="loading">読み込み中…</p></div>
+      <div id="end-note" class="end-note" hidden><p>ここまでの記録。</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© <span id="copyright-year">2026</span> Utatan</span></footer>
+
+  <dialog id="tools-dialog" class="tools-dialog" aria-labelledby="tools-title">
+    <div class="dialog-heading"><h2 id="tools-title">メニュー</h2><button class="close-dialog" data-close aria-label="メニューを閉じる">閉じる</button></div>
+    <nav class="menu-navigation" aria-label="メイン"><button id="home-button">すべての記事</button><button id="about-button">この場所について</button></nav>
+    <section class="tools-section"><h3>探す</h3><label class="search-field"><span class="sr-only">ことばやタグで記事を検索</span><input id="search" type="search" placeholder="ことばやタグで探す"></label><div id="categories" class="categories"></div><div id="tags" class="tag-cloud"></div><div id="archives" class="archives"></div><div class="filter-options"><label>並び順 <select id="sort"><option value="newest">新しい順</option><option value="oldest">古い順</option></select></label><button id="clear-filters" hidden>絞り込みを解除</button></div><p id="menu-result" class="muted"></p><button class="text-link" data-close>記事を見る</button></section>
+  </dialog>
+
+  <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-title"><button class="close-dialog" data-close aria-label="記事を閉じる">閉じる</button><div id="reader-content"></div></dialog>
+  <dialog id="about-dialog" class="about-dialog" aria-label="この場所について"><button class="close-dialog" data-close aria-label="説明を閉じる">閉じる</button><h2>この場所について</h2><p>Utatan</p><p>読んだり、考えたり、ときどき、うたを詠む。<br>日々の小さな記録を、ここに置いています。</p><p class="muted">このサイトはデモです。記事・プロフィール・写真はサンプルです。</p></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>

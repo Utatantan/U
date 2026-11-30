@@ -1,0 +1,27 @@
+# 公開に必要なファイルだけをGitの対象にします。
+*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/style.css
+!/app.js
+!/content.js
+!/article-view.js
+!/favicon.svg
+!/posts/
+!/posts/*.json
+!/images/
+!/images/*.jpg
+!/images/*.jpeg
+!/images/*.png
+!/images/*.webp
+
+# 認証情報や端末固有ファイルは常に除外します。
+.env
+.env.*
+.DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
